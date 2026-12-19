@@ -21,6 +21,7 @@
 enum custom_keycodes {
   // tmux
   T_ALT = SAFE_RANGE,
+  MS_DRAG, // mouse: toggle-hold left button
   T_SPLIT,
   T_OTHER,
   T_NEW,
@@ -72,15 +73,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_NUM] = LAYOUT(
       _______, _______, _______, _______, _______,                            KC_ASTR,  KC_7, KC_8, KC_9, KC_EQL ,
       _______, _______, _______, _______, _______,                            KC_PLUS,  KC_4, KC_5, KC_6, KC_0   ,
-      _______, _______, _______, _______, _______,                            KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE,
+      _______, _______, _______, _______, _______,                            KC_MINUS, KC_1, KC_2, KC_3, KC_SLSH,
 
                                  _______, _______, _______,          _______, _______, _______
     ),
 
     [_BRC] = LAYOUT(
-      KC_EXLM, KC_AT  , KC_LCBR, KC_RCBR, KC_PERCENT,                         KC_ASTR,  KC_7, KC_8, KC_9, KC_EQL ,
-      KC_LABK, KC_RABK, KC_LBRC, KC_RBRC, KC_DOLLAR,                          KC_PLUS,  KC_4, KC_5, KC_6, KC_0   ,
-      LSA(KC_GRV),KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLS,                      KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE,
+      KC_EXLM, KC_AT  , KC_LCBR, KC_RCBR, KC_PERCENT,                                                _______, _______, _______, _______, _______,
+      KC_LABK, KC_RABK, KC_LBRC, KC_RBRC, KC_DOLLAR,                                                 _______, _______, _______, _______, _______,
+      LSA(KC_GRV),KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLS,                                             _______, _______, _______, _______, _______,
 
                                  _______, _______, _______,          _______, _______, _______
     ),
@@ -125,10 +126,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_MOUSE] = LAYOUT(
-      _______, MS_BTN1    , MS_UP   , MS_BTN2    , _______,                       _______, _______, _______, _______, _______,
-      _______, MS_LEFT , MS_DOWN , MS_RGHT, _______,                       _______, MS_ACL0, MS_ACL1, MS_ACL2, _______,
-      _______, _______    , _______    , _______    , _______,                       _______, MS_WHLU, MS_WHLD, _______, _______,
-                                         TO(_QWERTY), MS_BTN1, _______,     MS_BTN3, MS_BTN2, _______
+      _______, MS_BTN1    , MS_UP   , MS_BTN2    , _______,                       LGUI(MS_BTN1), MS_BTN4, MS_BTN5, LALT(MS_BTN1), LSFT(MS_BTN1),
+      _______, MS_LEFT , MS_DOWN , MS_RGHT, _______,                       MS_DRAG, MS_ACL0, MS_ACL1, MS_ACL2, _______,
+      _______, _______    , _______    , _______    , _______,                       MS_WHLL, MS_WHLU, MS_WHLD, _______, MS_WHLR,
+                                         TO(_QWERTY), MS_BTN1, _______,     MS_BTN3, MS_BTN2, TO(_QWERTY)
     ),
 
     // Hold C: Claude shortcuts, right hand.
@@ -148,7 +149,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
+static bool ms_drag_locked = false;
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  if (record->event.pressed) {
+    if (keycode == MS_DRAG) {
+      ms_drag_locked = !ms_drag_locked;
+      if (ms_drag_locked) register_code(MS_BTN1); else unregister_code(MS_BTN1);
+      return false;
+    }
+    // never leave the mouse layer with the button still held
+    if (ms_drag_locked && (keycode == TO(_QWERTY) || keycode == MS_BTN1)) {
+      ms_drag_locked = false;
+      unregister_code(MS_BTN1);
+      return keycode == TO(_QWERTY);
+    }
+  }
   if (record->event.pressed) {
     switch (keycode) {
       case T_1:
