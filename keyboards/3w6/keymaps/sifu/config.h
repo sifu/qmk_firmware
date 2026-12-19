@@ -1,5 +1,12 @@
-// Lets you roll mod-tap keys
-#define IGNORE_MOD_TAP_INTERRUPT
+// Mod-taps only become a hold when the next key is on the other hand
+// (thumb keys are exempt, see chordal_hold_layout in keymap.c)
+#define CHORDAL_HOLD
+
+// While typing fast (keys within 150ms), mod-taps on letters are always taps
+#define FLOW_TAP_TERM 150
+
+// Was set in keyboards/3w6/rev2/config.h before the move to keyboard.json
+#define DEBOUNCE 8
 
 #define TAPPING_TERM 200
 #define TAPPING_TERM_PER_KEY

@@ -17,7 +17,6 @@
 #pragma once
 
 // Lets you roll mod-tap keys
-#define IGNORE_MOD_TAP_INTERRUPT
 #define MASTER_RIGHT
 
 // EC11K encoders have a different resolution than other EC11 encoders.

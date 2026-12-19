@@ -76,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BRC] = LAYOUT(
      _______, KC_EXLM, KC_AT  , KC_LCBR, KC_RCBR, KC_PERCENT,                                         KC_ASTR,  KC_7, KC_8, KC_9, KC_EQL , _______,
      _______, KC_LABK, KC_RABK, KC_LBRC, KC_RBRC, KC_DOLLAR,                                          KC_PLUS,  KC_4, KC_5, KC_6, KC_0   , _______,
-     _______, LSA(KC_GRV) ,KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLASH, _______, _______, _______, _______, KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE, _______,
+     _______, LSA(KC_GRV) ,KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLS, _______, _______, _______, _______, KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE, _______,
                                  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
     ),
 
@@ -90,7 +90,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_SYM] = LAYOUT(
       _______, KC_EXLM    , KC_AT   , KC_HASH, KC_DLR , KC_PERC,                                         KC_CIRC, KC_AMPR , KC_ASTR, KC_PLUS, KC_MINUS , _______,
       _______, KC_EQL     , KC_RABK , EUR    , _______, _______,                                         _______, KC_QUOTE, KC_DQT , _______, KC_UNDS  , _______,
-      _______, LSA(KC_GRV), KC_TILDE, _______, _______, _______, _______, _______,     _______, _______, _______, _______ , _______, KC_PIPE, KC_BSLASH, _______,
+      _______, LSA(KC_GRV), KC_TILDE, _______, _______, _______, _______, _______,     _______, _______, _______, _______ , _______, KC_PIPE, KC_BSLS, _______,
                                       _______, _______, _______, _______, _______,     _______, _______, _______, _______ , _______
     ),
 
@@ -109,10 +109,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_MOUSE] = LAYOUT(
-      _______, _______, KC_BTN1    , KC_MS_UP   , KC_BTN2    , _______,                                         _______, _______, _______, _______, _______, _______,
-      _______, _______, KC_MS_LEFT , KC_MS_DOWN , KC_MS_RIGHT, _______,                                         _______, KC_ACL0, KC_ACL1, KC_ACL2, _______, _______,
+      _______, _______, MS_BTN1    , MS_UP   , MS_BTN2    , _______,                                         _______, _______, _______, _______, _______, _______,
+      _______, _______, MS_LEFT , MS_DOWN , MS_RGHT, _______,                                         _______, MS_ACL0, MS_ACL1, MS_ACL2, _______, _______,
       _______, _______, _______    , _______    , _______    , _______, _______, _______,     _______, _______, _______, _______, _______, _______, _______, _______,
-                                         KC_BTN1    , _______, _______, _______, _______,     _______, _______, _______, _______, _______
+                                         MS_BTN1    , _______, _______, _______, _______,     _______, _______, _______, _______, _______
     ),
 
 //  * Layer template
@@ -294,9 +294,9 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
       } else if (index == 1) {
         // Page up/Page down
         if (clockwise) {
-          tap_code(KC_MS_WH_DOWN);
+          tap_code(MS_WHLD);
         } else {
-          tap_code(KC_MS_WH_UP);
+          tap_code(MS_WHLU);
         }
       }
       break;
@@ -305,25 +305,25 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
       if (index == 0) {
         // Volume control
         if (clockwise) {
-          /* KC_MS_ACCEL2 */
-          register_code(KC_MS_ACCEL2);
-          tap_code(KC_MS_LEFT);
-          unregister_code(KC_MS_ACCEL2);
+          /* MS_ACL2 */
+          register_code(MS_ACL2);
+          tap_code(MS_LEFT);
+          unregister_code(MS_ACL2);
         } else {
-          register_code(KC_MS_ACCEL2);
-          tap_code(KC_MS_RIGHT);
-          unregister_code(KC_MS_ACCEL2);
+          register_code(MS_ACL2);
+          tap_code(MS_RGHT);
+          unregister_code(MS_ACL2);
         }
       } else if (index == 1) {
         // Page up/Page down
         if (clockwise) {
-          register_code(KC_MS_ACCEL2);
-          tap_code(KC_MS_UP);
-          unregister_code(KC_MS_ACCEL2);
+          register_code(MS_ACL2);
+          tap_code(MS_UP);
+          unregister_code(MS_ACL2);
         } else {
-          register_code(KC_MS_ACCEL2);
-          tap_code(KC_MS_DOWN);
-          unregister_code(KC_MS_ACCEL2);
+          register_code(MS_ACL2);
+          tap_code(MS_DOWN);
+          unregister_code(MS_ACL2);
         }
       }
       break;

@@ -74,6 +74,32 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   }
 }
 
+// Chordal Hold handedness: thumb keys are '*' so Hyper (space) and the
+// thumb layer keys work together with keys on either hand.
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM =
+    LAYOUT(
+      'L', 'L', 'L', 'L', 'L',                 'R', 'R', 'R', 'R', 'R',
+      'L', 'L', 'L', 'L', 'L',                 'R', 'R', 'R', 'R', 'R',
+      'L', 'L', 'L', 'L', 'L',                 'R', 'R', 'R', 'R', 'R',
+                     '*', '*', '*',       '*', '*', '*'
+    );
+
+// Flow Tap: QMK's default minus KC_SPC, so a quick space+key still sends Hyper.
+bool is_flow_tap_key(uint16_t keycode) {
+    if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
+        return false; // Disable Flow Tap on hotkeys.
+    }
+    switch (get_tap_keycode(keycode)) {
+        case KC_A ... KC_Z:
+        case KC_DOT:
+        case KC_COMM:
+        case KC_SCLN:
+        case KC_SLSH:
+            return true;
+    }
+    return false;
+}
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_QWERTY] = LAYOUT(
       KC_Q , WIN_W  , KC_E   , KC_R   , TMUX_T,                          KC_Y   , KC_U      , KC_I  , KC_O   , KC_P    ,
@@ -94,7 +120,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BRC] = LAYOUT(
       KC_EXLM, KC_AT  , KC_LCBR, KC_RCBR, KC_PERCENT,                         KC_ASTR,  KC_7, KC_8, KC_9, KC_EQL ,
       KC_LABK, KC_RABK, KC_LBRC, KC_RBRC, KC_DOLLAR,                          KC_PLUS,  KC_4, KC_5, KC_6, KC_0   ,
-      LSA(KC_GRV),KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLASH,                      KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE,
+      LSA(KC_GRV),KC_TILDE, KC_LPRN, KC_RPRN, KC_BSLS,                      KC_MINUS, KC_1, KC_2, KC_3, KC_PIPE,
 
                                  _______, _______, _______,          _______, _______, _______
     ),
@@ -110,7 +136,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_SYM] = LAYOUT(
       KC_EXLM    , KC_AT   , KC_HASH, KC_DLR , KC_PERC,                            KC_CIRC, KC_AMPR , KC_ASTR, KC_PLUS, KC_MINUS ,
       KC_EQL     , KC_RABK , EUR    , _______, _______,                            _______, KC_QUOTE, KC_DQT , _______, KC_UNDS  ,
-      LSA(KC_GRV), KC_TILDE, _______, _______, _______,                            _______, _______ , _______, KC_PIPE, KC_BSLASH,
+      LSA(KC_GRV), KC_TILDE, _______, _______, _______,                            _______, _______ , _______, KC_PIPE, KC_BSLS,
 
                                       _______, _______, _______,          _______, _______, _______
     ),
@@ -132,10 +158,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_MOUSE] = LAYOUT(
-      _______, KC_BTN1    , KC_MS_UP   , KC_BTN2    , _______,                       _______, _______, _______, _______, _______,
-      _______, KC_MS_LEFT , KC_MS_DOWN , KC_MS_RIGHT, _______,                       _______, KC_ACL0, KC_ACL1, KC_ACL2, _______,
-      _______, _______    , _______    , _______    , _______,                       _______, KC_MS_WH_UP, KC_MS_WH_DOWN, _______, _______,
-                                         TO(_QWERTY), KC_BTN1, _______,     KC_BTN3, KC_BTN2, _______
+      _______, MS_BTN1    , MS_UP   , MS_BTN2    , _______,                       _______, _______, _______, _______, _______,
+      _______, MS_LEFT , MS_DOWN , MS_RGHT, _______,                       _______, MS_ACL0, MS_ACL1, MS_ACL2, _______,
+      _______, _______    , _______    , _______    , _______,                       _______, MS_WHLU, MS_WHLD, _______, _______,
+                                         TO(_QWERTY), MS_BTN1, _______,     MS_BTN3, MS_BTN2, _______
     ),
 };
 
