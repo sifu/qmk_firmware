@@ -78,6 +78,36 @@ TEST_F(Sifu3w6FlowTap, brc_j_right_after_letter_activates_layer) {
     VERIFY_AND_CLEAR(driver);
 }
 
+// Hold C, then J: the Claude "Dictate" shortcut holds Right Cmd while J is held.
+TEST_F(Sifu3w6FlowTap, claude_layer_holds_right_cmd) {
+    TestDriver driver;
+    InSequence s;
+    auto       cld_c   = KeymapKey(0, 0, 0, CLD_C);
+    auto       base_j  = KeymapKey(0, 1, 0, KC_J);
+    auto       layer_j = KeymapKey(_CLAUDE, 1, 0, KC_RGUI);
+    set_keymap({cld_c, base_j, layer_j});
+
+    EXPECT_NO_REPORT(driver);
+    cld_c.press();
+    idle_for(TAPPING_TERM + 1);
+    VERIFY_AND_CLEAR(driver);
+
+    EXPECT_REPORT(driver, (KC_RGUI));
+    base_j.press();
+    idle_for(500); // held while dictating
+    VERIFY_AND_CLEAR(driver);
+
+    EXPECT_EMPTY_REPORT(driver);
+    base_j.release();
+    run_one_scan_loop();
+    VERIFY_AND_CLEAR(driver);
+
+    EXPECT_NO_REPORT(driver);
+    cld_c.release();
+    run_one_scan_loop();
+    VERIFY_AND_CLEAR(driver);
+}
+
 // The Ctrl/Alt home-row mods keep Flow Tap: right after a letter they tap.
 TEST_F(Sifu3w6FlowTap, ctrl_d_right_after_letter_still_taps) {
     TestDriver driver;

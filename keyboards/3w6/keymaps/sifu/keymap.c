@@ -64,7 +64,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_QWERTY] = LAYOUT(
       KC_Q , WIN_W  , KC_E   , KC_R   , TMUX_T,                          KC_Y   , KC_U      , KC_I  , KC_O   , KC_P    ,
       KC_A , ALT_S  , CTL_D  , NUM_F  , KC_G  ,                          KC_H   , BRC_J     , CTL_K , ALT_L  , KC_SCLN ,
-      SFT_Z, KC_X   , KC_C   , KC_V   , KC_B  ,                          KC_N   , KC_M      ,KC_COMM, KC_DOT , SFT_SLSH ,
+      SFT_Z, KC_X   , CLD_C  , KC_V   , KC_B  ,                          KC_N   , KC_M      ,KC_COMM, KC_DOT , SFT_SLSH ,
 
                              SYM_ESC, NAV_BSPC, KC_LGUI,        EUR    , HYPER_SPC , SYM_ENT
     ),
@@ -122,6 +122,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       _______, MS_LEFT , MS_DOWN , MS_RGHT, _______,                       _______, MS_ACL0, MS_ACL1, MS_ACL2, _______,
       _______, _______    , _______    , _______    , _______,                       _______, MS_WHLU, MS_WHLD, _______, _______,
                                          TO(_QWERTY), MS_BTN1, _______,     MS_BTN3, MS_BTN2, _______
+    ),
+
+    // Hold C: Claude app shortcuts. J/K/L are held while talking/typing
+    // (Dictate = Right Cmd, Speak = Right Cmd+Right Opt, Type = Right Opt);
+    // N/M send Ctrl+Opt+Cmd+N/M, set in the Claude app for "Dictate a new
+    // chat message" and "Message Claude from anywhere".
+    [_CLAUDE] = LAYOUT(
+      _______, _______, _______, _______, _______,                            _______   , _______, _______            , _______, _______,
+      _______, _______, _______, _______, _______,                            _______   , KC_RGUI, RGUI(KC_RALT)      , KC_RALT, _______,
+      _______, _______, _______, _______, _______,                            LCAG(KC_N), LCAG(KC_M), _______         , _______, _______,
+                                 _______, _______, _______,          _______, _______, _______
     ),
 };
 

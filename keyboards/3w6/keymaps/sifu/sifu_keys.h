@@ -11,6 +11,7 @@ enum layers {
     _WIN,
     _TMUX,
     _MOUSE,
+    _CLAUDE,
 };
 
 #define SFT_Z     MT( MOD_LSFT, KC_Z )
@@ -28,3 +29,4 @@ enum layers {
 #define SYM_ENT   LT( _SYM, KC_ENT )
 #define SYM_ESC   LT( _SYM, KC_ESC )
 #define HYPER_SPC HYPR_T(KC_SPC)
+#define CLD_C     LT( _CLAUDE, KC_C )
