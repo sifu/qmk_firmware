@@ -94,20 +94,27 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_SYM] = LAYOUT(
-      KC_EXLM    , KC_AT   , KC_HASH, KC_DLR , KC_PERC,                            KC_CIRC, KC_AMPR , KC_ASTR, KC_PLUS, KC_MINUS ,
-      KC_EQL     , KC_RABK , EUR    , _______, _______,                            _______, KC_QUOTE, KC_DQT , _______, KC_UNDS  ,
-      LSA(KC_GRV), KC_TILDE, _______, _______, _______,                            _______, _______ , _______, KC_PIPE, KC_BSLS,
+      KC_EXLM    , KC_AT   , KC_HASH   , KC_DLR      , KC_PERC     ,                KC_CIRC   , KC_AMPR    , KC_ASTR  , KC_PLUS       , KC_MINUS ,
+      KC_EQL     , KC_RABK , EUR       , LALT(KC_BSLS), LSA(KC_BSLS),               LSA(KC_W) , KC_QUOTE   , KC_DQT   , LALT(KC_LBRC) , KC_UNDS  ,
+      LSA(KC_GRV), KC_TILDE, LALT(KC_X), LALT(KC_G)  , LALT(KC_2)  ,                LALT(KC_3), LALT(KC_V) , LSA(KC_8), KC_PIPE       , KC_BSLS  ,
 
                                       _______, _______, _______,          _______, _______, _______
     ),
 
+    // Special characters above are macOS (US/ABC layout) Option combos:
+    // « ⌥\  » ⌥⇧\  ≈ ⌥X  © ⌥G  ™ ⌥2  „ ⌥⇧W  “ ⌥[  £ ⌥3  √ ⌥V  ° ⌥⇧8
+
     [_WIN] = LAYOUT(
-      _______, _______, _______, _______, _______,                            LSA(KC_H), LSA(KC_J) , LSA(KC_U) , LSA(KC_L) , _______,
-      _______, _______, _______, _______, _______,                            _______  , LGUI(KC_4), LGUI(KC_5), LGUI(KC_6), _______,
-      _______, _______, _______, _______, _______,                            _______  , LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), _______,
+      _______, _______, _______, _______, _______,                            LSA(KC_H) , LSA(KC_J) , LSA(KC_U) , LSA(KC_L) , LSA(KC_K) ,
+      _______, _______, _______, _______, _______,                            LCAG(KC_6), LGUI(KC_4), LGUI(KC_5), LGUI(KC_6), LCAG(KC_7),
+      _______, _______, _______, _______, _______,                            LCAG(KC_5), LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LCAG(KC_8),
 
                                  _______, _______, _______,          _______, _______, _______
     ),
+
+    // Windows layer, right hand. ⌥⇧ keys are Hammerspoon window halves/maximize,
+    // ⌘1-6 switch desktops, ⌃⌥⌘5-8 are Hammerspoon (keybindings.lua):
+    // 5 center, 6 window to previous desktop, 7 to next desktop, 8 app windows.
 
     [_TMUX] = LAYOUT(
       _______, _______, _______, _______, _______,                            T_SPLIT, T_7, T_8, T_9, T_PASTE,
@@ -124,14 +131,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                          TO(_QWERTY), MS_BTN1, _______,     MS_BTN3, MS_BTN2, _______
     ),
 
-    // Hold C: Claude app shortcuts. J/K/L are held while talking/typing
-    // (Dictate = Right Cmd, Speak = Right Cmd+Right Opt, Type = Right Opt);
-    // N/M send Ctrl+Opt+Cmd+N/M, set in the Claude app for "Dictate a new
-    // chat message" and "Message Claude from anywhere".
+    // Hold C: Claude shortcuts, right hand.
+    // Top row: ⌃⌥⌘1-4 are Hammerspoon (last ping, sessions, reply, plans);
+    //          ⇧⌘J next waiting session (Claude app).
+    // Home row: ⇧⌘[ / ⇧⌘] previous/next session (Claude app); J/K/L are held
+    //          while talking/typing: Dictate = Right Cmd, Speak = Right Cmd +
+    //          Right Opt, Type = Right Opt.
+    // Bottom:  ⌃⌥⌘N/M dictate a new chat / message Claude from anywhere,
+    //          ⇧⌘H focus message box, ⇧⌘L attach selection, ⇧⌘D toggle changes.
     [_CLAUDE] = LAYOUT(
-      _______, _______, _______, _______, _______,                            _______   , _______, _______            , _______, _______,
-      _______, _______, _______, _______, _______,                            _______   , KC_RGUI, RGUI(KC_RALT)      , KC_RALT, _______,
-      _______, _______, _______, _______, _______,                            LCAG(KC_N), LCAG(KC_M), _______         , _______, _______,
+      _______, _______, _______, _______, _______,                            LCAG(KC_1)   , LCAG(KC_2), LCAG(KC_3)   , LCAG(KC_4), LSG(KC_J)    ,
+      _______, _______, _______, _______, _______,                            LSG(KC_LBRC) , KC_RGUI   , RGUI(KC_RALT), KC_RALT   , LSG(KC_RBRC) ,
+      _______, _______, _______, _______, _______,                            LCAG(KC_N)   , LCAG(KC_M), LSG(KC_H)    , LSG(KC_L) , LSG(KC_D)    ,
                                  _______, _______, _______,          _______, _______, _______
     ),
 };
