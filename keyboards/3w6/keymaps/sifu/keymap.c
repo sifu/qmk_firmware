@@ -23,6 +23,9 @@ enum custom_keycodes {
   T_ALT = SAFE_RANGE,
   MS_DRAG, // mouse: toggle-hold left button
   T_SPLIT,
+  T_SPLITV,
+  T_ZOOM,
+  T_TREE,
   T_OTHER,
   T_NEW,
   T_COPY,
@@ -118,11 +121,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // 5 center, 6 window to previous desktop, 7 to next desktop, 8 app windows.
 
     [_TMUX] = LAYOUT(
-      _______, _______, _______, _______, _______,                            T_SPLIT, T_7, T_8, T_9, T_PASTE,
+      _______, _______, _______, _______, _______,                            T_TREE , T_7, T_8, T_9, T_PASTE,
       _______, _______, _______, _______, _______,                            T_OTHER, T_4, T_5, T_6, T_ALT  ,
       _______, _______, _______, _______, _______,                            T_NEW  , T_1, T_2, T_3, T_COPY,
 
-                                 _______, _______, _______,          _______, _______, _______
+                                 _______, _______, _______,          T_SPLIT, T_ZOOM, T_SPLITV
     ),
 
     [_MOUSE] = LAYOUT(
@@ -202,6 +205,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
       case T_ALT:
         SEND_STRING( SS_LCTL("yy") );
+        break;
+      case T_SPLITV:
+        SEND_STRING( SS_LCTL("y") "-" );
+        break;
+      case T_ZOOM:
+        SEND_STRING( SS_LCTL("y") "z" );
+        break;
+      case T_TREE:
+        SEND_STRING( SS_LCTL("y") "a" );
         break;
       case T_SPLIT:
         SEND_STRING( SS_LCTL("y") "|" );
